@@ -146,37 +146,49 @@ h1{font-size:clamp(38px,5vw,60px)}
 #quote{background:var(--raised);border-top:1px solid var(--rule)}
 #quote .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:36px 64px}
 #quote h2+p{margin:14px 0 28px;color:var(--muted);max-width:34em}
+form[hidden]{display:none!important}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.full{grid-column:1/-1}
 label,legend{display:block;font-weight:700;font-size:16px;padding:0;margin-bottom:6px}
-input[type=text],textarea,select{width:100%;min-height:48px;padding:11px 12px;font-family:inherit;font-size:16px;line-height:1.5;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px}
+input[type=text],input[type=tel],input[type=email],textarea,select{width:100%;min-height:48px;padding:11px 12px;font-family:inherit;font-size:16px;line-height:1.5;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px}
 textarea{min-height:120px;resize:vertical}
 fieldset{border:0;margin:0;padding:0}.pick{display:flex;flex-wrap:wrap;gap:8px 24px}.pick label{display:flex;align-items:center;gap:9px;min-height:44px;margin:0;font-weight:500;cursor:pointer}.pick input{width:20px;height:20px;margin:0;accent-color:var(--link)}
 #note{font-size:16px;font-weight:600;color:var(--link)}#note:not(:empty){margin-top:6px}
 .out{align-self:start;background:var(--bg);border:1px solid var(--line);padding:24px}
 .out h3{font-size:24px;font-weight:800}.out pre{margin:14px 0 20px;white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:16px;line-height:1.55;min-height:7em}
 .out .acts{gap:14px 4px}.out .small{margin-top:18px;font-size:15px;color:var(--muted)}
+.trap{display:none}.hint{font-size:15px;color:var(--muted)}#reach{margin-top:-10px}#go{cursor:pointer}#go:disabled{opacity:.6;cursor:default}#go~.hint{margin-top:14px}#err{color:var(--link);font-weight:700;font-size:16px}#err:not(:empty){margin-top:14px}#done{margin-top:24px;border-top:2px solid var(--ink);padding-top:20px;outline:0}#done h3{font-size:28px;font-weight:800}#done p{margin-top:8px}@media(hover:hover) and (pointer:fine){#send{display:none}}
 #said{min-height:1.5em;margin-top:12px;font-weight:600;font-size:15px}
 @media(max-width:860px){#quote .in{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){form{grid-template-columns:minmax(0,1fr)}}
 footer{background:#000;color:#fff;padding:48px max(5vw,16px)}footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px}
 footer img{display:block;width:230px;height:auto}footer a{color:#fff}footer .ph{font:italic 900 clamp(30px,5vw,44px)/1.1 Saira,system-ui,sans-serif;text-decoration:none}footer .ph:hover{color:var(--orange)}footer p{color:#adb9ca;font-size:15px;margin-top:6px}footer :focus-visible{outline-color:#fff}
 </style>
-<section class="band" id="quote"><div class="in"><div><h2>Get a quote</h2><p>Fill in what you know. The page writes a text message for you to send from your phone.</p>
-<form id="f"><div><label for="name">Your name</label><input type="text" id="name" autocomplete="name"></div><div><label for="town">Town or county</label><input type="text" id="town" autocomplete="address-level2"></div>
-<fieldset class="full"><legend>What kind of work?</legend><div class="pick"><label><input type="radio" name="kind" id="k1" value="electric" checked>Electric</label><label><input type="radio" name="kind" id="k2" value="security">Security</label><label><input type="radio" name="kind" id="k3" value="network">Network</label><label><input type="radio" name="kind" id="k4" value="more than one kind of">More than one</label></div></fieldset>
-<fieldset class="full"><legend>Where is it?</legend><div class="pick"><label><input type="radio" name="site" id="p1" value="home" checked>Home</label><label><input type="radio" name="site" id="p2" value="farm">Farm</label><label><input type="radio" name="site" id="p3" value="business">Business</label></div><p id="note" role="status"></p></fieldset>
-<div class="full"><label for="job-d">Describe the job</label><textarea id="job-d" placeholder="Cameras on the driveway and the shop, and better Wi-Fi out there."></textarea></div>
-<div class="full"><label for="when">When do you want it done?</label><select id="when"><option value="">Not sure yet</option><option value="as soon as possible">As soon as possible</option><option value="in the next month">In the next month</option><option value="in the next few months">In the next few months</option></select></div></form></div>
-<div class="out"><h3>Your message</h3><pre id="msg"></pre><div class="acts"><a class="btn" id="send" href="sms:+15136927990">Open in Messages</a><button class="btn b2" type="button" id="copy">Copy</button></div><p id="said" role="status"></p>
-<p class="small">Nothing is sent until you send it. If the button does not open your messages, copy the text and send it to <b class=nw>513-692-7990</b>.</p></div></div></section>
+<section class="band" id="quote"><div class="in"><div><h2>Get a quote</h2><p>Fill in what you know. Fox will call, text or email you back.</p>
+<form id="f" action="https://api.web3forms.com/submit" method="post"><input type="hidden" name="access_key" value="81bb839c-8df9-4457-b24b-c06283be5252"><input type="hidden" name="subject" id="subj" value="Quote request from foxelectricsecurity.com"><input type="checkbox" name="botcheck" id="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div><label for="name">Your name</label><input type="text" id="name" name="name" autocomplete="name" maxlength="100" required></div><div><label for="town">Town or county</label><input type="text" id="town" name="Town or county" autocomplete="address-level2" maxlength="100"></div>
+<div><label for="phone">Phone</label><input type="tel" id="phone" name="Phone" autocomplete="tel" maxlength="40" aria-describedby="reach"></div><div><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" maxlength="200" aria-describedby="reach"></div><p class="full hint" id="reach">Phone or email. One is enough.</p>
+<fieldset class="full"><legend>What kind of work?</legend><div class="pick"><label><input type="radio" name="Work" id="k1" value="electric" checked>Electric</label><label><input type="radio" name="Work" id="k2" value="security">Security</label><label><input type="radio" name="Work" id="k3" value="network">Network</label><label><input type="radio" name="Work" id="k4" value="more than one kind">More than one</label></div></fieldset>
+<fieldset class="full"><legend>Where is it?</legend><div class="pick"><label><input type="radio" name="Place" id="p1" value="home" checked>Home</label><label><input type="radio" name="Place" id="p2" value="farm">Farm</label><label><input type="radio" name="Place" id="p3" value="business">Business</label></div><p id="note" role="status"></p></fieldset>
+<div class="full"><label for="job-d">Describe the job</label><textarea id="job-d" name="Job" maxlength="4000" placeholder="Cameras on the driveway and the shop, and better Wi-Fi out there."></textarea></div>
+<div class="full"><label for="when">When do you want it done?</label><select id="when" name="When"><option value="not sure yet">Not sure yet</option><option value="as soon as possible">As soon as possible</option><option value="in the next month">In the next month</option><option value="in the next few months">In the next few months</option></select></div><div class="full"><button class="btn" id="go">Send request</button><p id="err" role="alert"></p><p class="hint">Your request goes to Fox by email, through a service called Web3Forms.</p></div></form>
+<div id="done" tabindex="-1" hidden><h3>Request sent</h3><p id="done-p"></p></div></div>
+<div class="out"><h3>Rather text?</h3><p class="small">Your answers, ready to text to <b class=nw>513-692-7990</b>.</p><pre id="msg"></pre><div class="acts"><a class="btn" id="send" href="sms:+15136927990">Open in Messages</a><button class="btn b2" type="button" id="copy">Copy</button></div><p id="said" role="status"></p>
+</div></div></section>
 </main>
 <footer><div class="in"><div><img src="img/fox-logo-reversed.svg" width="1587" height="590" alt="Fox Electric & Security"><p>Fox Electric & Security LLC. Veteran owned and operated.</p></div><div><a class="ph" href="tel:+15136927990">513-692-7990</a><p>Call or text. Southwest Ohio.</p></div></div></footer>
 <script>{
-const $=i=>document.getElementById(i),f=$('f');
-const write=()=>{const v=i=>$(i).value.trim(),k=f.querySelector('[name=kind]:checked').value,n=v('name'),t=v('town'),d=v('job-d'),w=v('when'),p=f.querySelector('[name=site]:checked').value;
-$('note').textContent=p==='business'&&(k==='electric'||k==='more than one kind of')?'For businesses, Fox does security and network work. Electric is for homes and farms.':'';
-const m=[`Hi Zac,${n?` this is ${n}.`:''} I'd like a quote for ${k} work at a ${p}${t?` in ${t}`:''}.`,d,w?`I'd like it done ${w}.`:''].filter(Boolean).join('\n\n');
-$('msg').textContent=m;$('send').href='sms:+15136927990?&body='+encodeURIComponent(m);$('said').textContent=''};
-f.addEventListener('input',write);f.addEventListener('change',write);f.addEventListener('submit',e=>e.preventDefault());
+const $=i=>document.getElementById(i),f=$('f'),v=i=>$(i).value.trim(),r=n=>f.querySelector(`[name=${n}]:checked`).value;
+const write=()=>{const k=r('Work'),p=r('Place'),many=k==='more than one kind',n=v('name'),t=v('town'),d=v('job-d'),w=v('when');
+$('note').textContent=p==='business'&&(k==='electric'||many)?'For businesses, Fox does security and network work. Electric is for homes and farms.':'';
+$('phone').setCustomValidity(v('phone')||v('email')?'':'Add a phone number or an email so Fox can reach you.');
+$('subj').value=`Quote request: ${k}, ${p}${n?`, ${n}`:''}`;
+const m=[`Hi Zac,${n?` this is ${n}.`:''} I'd like a quote for ${many?k+' of':k} work at a ${p}${t?` in ${t}`:''}.`,d,w!=='not sure yet'?`I'd like it done ${w}.`:''].filter(Boolean).join('\n\n');
+$('msg').textContent=m;$('send').href='sms:+15136927990?&body='+encodeURIComponent(m);$('said').textContent='';$('err').textContent=''};
+f.addEventListener('input',write);f.addEventListener('change',write);
+f.addEventListener('submit',async e=>{e.preventDefault();const g=$('go');if(g.disabled)return;g.disabled=true;g.textContent='Sending';$('err').textContent='';
+try{const q=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'},signal:AbortSignal.timeout(20000)}),j=await q.json();if(!q.ok||!j.success)throw 0;
+$('done-p').textContent=`Thanks, ${v('name')}. Fox has your request. If it can't wait, call 513-692-7990.`;f.hidden=true;document.querySelector('.out').hidden=true;$('done').hidden=false;$('done').focus()}
+catch{$('err').textContent='That did not go through. Your answers are still here. Try again, or call or text 513\u2011692\u20117990.'}
+g.disabled=false;g.textContent='Send request'});
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('msg').textContent);$('said').textContent='Copied. Text it to 513-692-7990.'}catch{getSelection().selectAllChildren($('msg'));$('said').textContent='Selected. Copy it, then text it to 513-692-7990.'}});
 write()}</script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
